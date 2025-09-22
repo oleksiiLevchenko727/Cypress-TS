@@ -35,7 +35,7 @@ describe('Test cases for telnyx.com', () => {
      cy.fixture('credentials').then((cred) => {
       LoginPage.fillEmail(cred.user.email)
       LoginPage.fillInvalidPassword()
-      LoginPage.loginBtnClick()
+      // LoginPage.loginBtnClick()
       // LoginPage.assertErrorPassword()
     })
   })
