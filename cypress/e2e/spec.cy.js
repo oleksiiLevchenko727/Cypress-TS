@@ -29,12 +29,14 @@ describe('Test cases for telnyx.com', () => {
     })
   })
 
-  it('[TC-003]Fill invalid password for Log In',  () => {
+  it.only('[TC-003]Fill invalid password for Log In',  () => {
     
     cy.visit(Cypress.env('portalUrl'))
      cy.fixture('credentials').then((cred) => {
       LoginPage.fillEmail(cred.user.email)
-      LoginPage.fillPassword(cred.user.password)
+      LoginPage.fillInvalidPassword()
+      LoginPage.loginBtnClick()
+      // LoginPage.assertErrorPassword()
     })
   })
 

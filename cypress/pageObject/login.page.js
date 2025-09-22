@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker'
 class LoginPage{
 
   emailField = 'input[name="email"]';
@@ -8,7 +9,7 @@ class LoginPage{
   resetPasswordBtn = 'button[type="submit"]';
   successMessage = 'div[class="MuiBox-root frontend-customer-portal-1qm1lh"]';
   errorMessage = '.MuiFormHelperText-root';
- 
+  errorPassword = ''
   
   fillEmail(email) {
     cy.get(this.emailField).type(email);
@@ -22,6 +23,11 @@ class LoginPage{
   fillPassword(password) {
     cy.get(this.passwordField)
     .type(password);
+  }
+
+  fillInvalidPassword(){
+    cy.get(this.passwordField)
+    .type(faker.internet.password())
   }
 
   loginBtnClick() {
@@ -52,6 +58,12 @@ class LoginPage{
     cy.get(this.errorMessage)
     .should('be.visible')
       .and('contain', 'enter a valid email address');
+  }
+
+  assertErrorPassword() {
+    cy.get(this.errorPassword)
+    .should('be.visible')
+    .and('contain', 'That email and password combination is not valid')
   }
 
 }
