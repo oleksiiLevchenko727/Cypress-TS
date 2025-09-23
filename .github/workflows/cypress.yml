@@ -1,8 +1,8 @@
 name: CI
 on: [push, pull_request]
+
 jobs:
   cypress-run:
-    # name: Cypress run
     runs-on: ubuntu-latest
     
     steps:
@@ -14,7 +14,6 @@ jobs:
 
       - name: Run Cypress tests
         uses: cypress-io/github-action@v6
-
         env:
           CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
