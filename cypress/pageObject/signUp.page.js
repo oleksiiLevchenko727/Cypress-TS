@@ -1,6 +1,7 @@
 import { faker } from '@faker-js/faker'
 
 class SignUpPage{
+  static SPECIAL_SYMBOL = '%';
 
   signUpBtn = '#main-menu [data-content="Sign up"]';
   createAccountTitle = 'h1[class="c-PJLV c-rMlRu c-frvnKx"]';
@@ -26,7 +27,7 @@ class SignUpPage{
   }
   fillEmail() {
     cy.get(this.emailField)
-    .type('random_email@gmail.com');
+    .type(faker.internet.email());
   }
 
   fillInvalidEmail() {
@@ -46,7 +47,7 @@ class SignUpPage{
 
   fillPassword() {
     cy.get(this.password)
-    .type('2R8h4z0$k2$Eh4#');
+    .type(faker.internet.password({length: 20, pattern: /[A-Za-z0-9-$]/})+"$");
   }
 
   agreeCheckBoxClick() {
@@ -62,7 +63,7 @@ class SignUpPage{
   }
 
   // assertInvalidEmail() {
-  //   cy.get(this.emailField)
+  //   cy.get(this.emailField) //
   //   .should('be.visible')
   //     .and('contain', 'One last step');
   //   };

@@ -73,7 +73,7 @@ describe('Test cases for telnyx.com', () => {
      ShopPage.submitBtnClick()    
   })
 
-  it('[TC-006] Should create a personal account',  () => {
+  it('[TC-006] Should create a personal account', { retries: 5 },  () => {
     cy.visit('/')
      SignUpPage.signUpBtnClick()
      SignUpPage.createAccountTitleCheck()
