@@ -10,8 +10,8 @@ jobs:
     steps:
       - name: start
         uses: actions/checkout@v4
-      # - name: Cypress run
-      #   uses: cypress-io/github-action@v6
+      - name: Cypress run
+        uses: cypress-io/github-action@v6
         with:
           # start: npm start
           # wait-on: 'http://localhost:3000' 
@@ -20,4 +20,3 @@ jobs:
         env:
           CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          
